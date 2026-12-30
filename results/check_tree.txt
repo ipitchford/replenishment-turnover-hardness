@@ -1,0 +1,3 @@
+forced-period formula exact; cheap-leaf control deviates 0.0 s
+zero offsets minimal 0.0 s
+uncovered count = sum over independent sets 0.0 s

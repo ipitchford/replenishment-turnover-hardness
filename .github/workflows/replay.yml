@@ -1,0 +1,28 @@
+name: replay
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict MANIFEST.sha256
+      - name: All checks and negative controls, from a clean export
+        run: |
+          mkdir "$RUNNER_TEMP/export"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/export"
+          cd "$RUNNER_TEMP/export/code"
+          python -I -O run_all.py

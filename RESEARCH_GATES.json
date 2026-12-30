@@ -1,0 +1,131 @@
+{
+ "schemaVersion": "1.0",
+ "note": "Compiled 30 December 2026 from the dated research log of 28-30 December 2026 and literature searches on 28, 29 and 30 December. The searches were bounded; this is not a proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: min-avg rftt is NP-hard on a line with the depot at one end",
+   "unit": "statement",
+   "paperLocation": "abstract; Theorem 1; Section 3",
+   "searches": [
+    {
+     "date": "2026-12-28",
+     "query": "replenishment fixed turnover times NP-hard line; min-avg rftt complexity",
+     "corpus": "web, arXiv, OpenAlex citations, GitHub code"
+    },
+    {
+     "date": "2026-12-30",
+     "query": "1712.05218; replenishment fixed turnover times; rftt turnover; citations of the Algorithmica paper",
+     "corpus": "GitHub code search, Semantic Scholar citations (11 works), web, arXiv API"
+    }
+   ],
+   "closestPriorWork": "Bosman et al. 2022, Section 3.2: pseudopolynomial algorithm on the line and the expectation of NP-hardness. Hermansen 2025 (DTU thesis): faster line algorithm, no new hardness.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Theorem 2 and Corollary 1: #P-hardness of the optimum on trees of depth two with unary turnover times; decision version on trees not in NP or co-NP unless PH collapses",
+   "unit": "statement",
+   "paperLocation": "abstract; Lemmas 2-3; Theorem 2; Corollary 1",
+   "searches": [
+    {
+     "date": "2026-12-29",
+     "query": "#P-hardness covered density union of residue classes; Erdos problem 278 complexity",
+     "corpus": "web, erdosproblems wiki"
+    },
+    {
+     "date": "2026-12-30",
+     "query": "pinwheel hardness 2025-2026; pinwheel covering; periodic latency trees; bamboo garden trimming complexity",
+     "corpus": "web, arXiv API, Semantic Scholar"
+    }
+   ],
+   "closestPriorWork": "Schroeder, doi:10.5281/zenodo.22874487, Theorems 10.2 and 11.1: #P-hardness of the MAXIMUM covered density with supplied residues. Fotakis et al. arXiv:2611.34869 with Bosman et al. Theorem 3: PSPACE-hardness on series-parallel graphs (not trees).",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Method: forcing exact periods by expensive leaves, with a breakpoint/segment count and Rogers' theorem",
+   "unit": "method",
+   "paperLocation": "Lemma 2",
+   "searches": [
+    {
+     "date": "2026-12-30",
+     "query": "exact period forcing periodic scheduling union density lower bound",
+     "corpus": "web"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Bosman et al., Algorithmica 84 (2022) 2597-2621, doi:10.1007/s00453-022-00974-4",
+   "usedFor": "the model and the three open questions",
+   "readWhat": "whole paper",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1007/s00453-022-00974-4"
+  },
+  {
+   "citation": "T. Tao, Rogers' theorem on sieving, blog, 19 January 2026",
+   "usedFor": "statement and proof of Rogers' theorem",
+   "readWhat": "whole post",
+   "date": "2026-12-29",
+   "evidenceLocator": "https://terrytao.wordpress.com/2026/01/19/rogers-theorem-on-sieving/"
+  },
+  {
+   "citation": "M. Schroeder, doi:10.5281/zenodo.22874487",
+   "usedFor": "populated-class lemma and interpolation method; comparison",
+   "readWhat": "Sections 1, 10, 11",
+   "date": "2026-12-30",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.22874487"
+  },
+  {
+   "citation": "D. Fotakis et al., arXiv:2611.34869",
+   "usedFor": "PSPACE-completeness of Pinwheel Scheduling (binary deadlines)",
+   "readWhat": "abstract, Section 1, Corollary 1.2",
+   "date": "2026-12-30",
+   "evidenceLocator": "https://arxiv.org/abs/2611.34869"
+  },
+  {
+   "citation": "H. H. Hermansen, DTU master's thesis, June 2025",
+   "usedFor": "later work on lines and cycles; no hardness for trees or lines",
+   "readWhat": "whole thesis",
+   "date": "2026-12-29",
+   "evidenceLocator": "DTU Compute"
+  },
+  {
+   "citation": "A. C. Baller et al., Networks 75 (2020), doi:10.1002/net.21908",
+   "usedFor": "related hardness with capacity limits",
+   "readWhat": "whole paper",
+   "date": "2026-12-28",
+   "evidenceLocator": "https://doi.org/10.1002/net.21908"
+  }
+ ],
+ "standardResultsCitedNotReread": [
+  "Karp 1972 (subset sum NP-complete)",
+  "Provan and Ball 1983 (counting independent sets #P-complete)",
+  "Toda 1991",
+  "Halberstam and Roth 1966 and Simpson 1986 (Rogers' theorem; read through Tao's account)",
+  "Lueker 1975 (not obtainable; the paper proves the needed lemma itself)"
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "NP membership of the line problem is not decided",
+   "closingQuestion": "Do optimal line schedules admit polynomial-size certificates?",
+   "triedOrSearched": "optimal windows can be exponentially long; no compact certificate found",
+   "estimatedCost": "open research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "No route found.",
+   "whyNotClosedNow": "open research problem"
+  },
+  {
+   "limitation": "Hard trees use leaf costs of order 2^m",
+   "closingQuestion": "Is the tree problem hard with polynomially bounded costs?",
+   "triedOrSearched": "the exact-period lemma needs costs above K 2^m tau",
+   "estimatedCost": "open research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "A different forcing argument would be needed.",
+   "whyNotClosedNow": "open research problem"
+  }
+ ]
+}

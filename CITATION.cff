@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Recurring deliveries with fixed turnover times are hard to schedule cheaply, even on a line"
+abstract: "Unrefereed research paper. Min-avg replenishment with fixed turnover times is NP-hard on a line with the depot at one end, and computing its optimum is #P-hard on trees of depth two with unary turnover times, so on trees the decision version is in neither NP nor co-NP unless the polynomial hierarchy collapses. This answers the hardness parts of questions of Bosman et al. (Algorithmica 2022)."
+authors:
+  - name: "Anonymous"
+version: "1.0.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25656532"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25656532"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25656531"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/replenishment-turnover-hardness"
+url: "https://evidencepress.org/releases/replenishment-turnover-hardness/"
+license: CC0-1.0
+keywords:
+  - "replenishment"
+  - "inventory routing"
+  - "periodic scheduling"
+  - "fixed turnover times"
+  - "NP-hardness"
+  - "#P-hardness"
+  - "pinwheel scheduling"
+  - "Rogers' theorem"

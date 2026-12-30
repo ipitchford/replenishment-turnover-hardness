@@ -1,0 +1,3 @@
+pi(z) >= z/(2 ln z) for 20 <= z <= 2e6
+lemma inequalities hold for t = 3 .. 10^6
+independence polynomial (hence the independent-set count) recovered by interpolation and CRT on 40 random graphs

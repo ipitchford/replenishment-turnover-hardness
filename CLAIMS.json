@@ -1,0 +1,27 @@
+{
+ "schemaVersion": "1.0",
+ "release": "replenishment-turnover-hardness",
+ "version": "1.0.0",
+ "doi": "10.5281/zenodo.25656532",
+ "conceptDoi": "10.5281/zenodo.25656531",
+ "authors": ["Anonymous"],
+ "status": "unrefereed; written proofs with exact checks of finite steps; AI-assisted; not peer reviewed; not formally verified",
+ "claims": [
+  {"id": "theorem-1", "paperLocation": "Theorem 1, Section 3",
+   "statement": "Min-avg rftt is NP-hard on a path with the depot at one end (binary encoding), by a polynomial reduction from unbounded subset sum; with the pseudopolynomial algorithm of Bosman et al. it is weakly NP-hard on lines and not strongly NP-hard unless P = NP.",
+   "kind": "proof"},
+  {"id": "theorem-2", "paperLocation": "Theorem 2, Section 4",
+   "statement": "Computing the optimal average cost of min-avg rftt is #P-hard under polynomial-time Turing reductions, even on trees consisting of one trunk edge followed by a star, with turnover times written in unary.",
+   "kind": "proof"},
+  {"id": "corollary-1", "paperLocation": "Corollary 1, Section 4",
+   "statement": "If the decision version of min-avg rftt on trees (even trunk stars with unary turnover times) were in NP or in co-NP, the polynomial hierarchy would collapse to its second level.",
+   "kind": "proof from Theorem 2 and Toda's theorem"}
+ ],
+ "notClaimed": [
+  "whether the line problem's decision version lies in NP",
+  "the general-graph NP/co-NP question, which follows from Fotakis et al. 2026 and Bosman et al. Theorem 3",
+  "anything about min-max rftt or approximation ratios",
+  "hardness for trees with small edge costs",
+  "any statement about the narrower class of fixed-interval periodic solutions on a line"
+ ]
+}

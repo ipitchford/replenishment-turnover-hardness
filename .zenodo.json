@@ -1,0 +1,94 @@
+{
+ "title": "Recurring deliveries with fixed turnover times are hard to schedule cheaply, even on a line",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research paper with written proofs.</strong> A vehicle leaves a depot each day, and every client must be visited at least once in every window of &tau; consecutive days, where &tau; is the client&rsquo;s turnover time; the goal is the lowest long-run average daily travel cost. Bosman, van Ee, Jiao, Marchetti-Spaccamela, Ravi and Stougie (Algorithmica, 2022) gave a 2-approximation on trees and a pseudopolynomial algorithm on a line, expected the line case to be NP-hard, conjectured that the tree case is hard, and noted that it was unclear whether the decision version lies in NP or co-NP.</p><p><strong>Results.</strong> (1) On a line with the depot at one end the problem is NP-hard (from unbounded subset sum); with the pseudopolynomial algorithm it is weakly NP-hard, and not strongly NP-hard unless P = NP. (2) On a tree of depth two, a trunk edge followed by a star, computing the optimal average cost is #P-hard even with turnover times in unary (from counting independent sets). (3) Hence on trees the decision version is in neither NP nor co-NP unless the polynomial hierarchy collapses. For general graphs this already follows from the 2026 PSPACE-completeness of Pinwheel Scheduling with Theorem 3 of Bosman et al.</p><p><strong>Limits.</strong> Whether the line problem lies in NP is left open. The hard trees have depth two and large leaf costs. Nothing is claimed about the min-max objective or about approximation.</p><p><strong>Contents.</strong> The paper (LaTeX and PDF), exact checks in Python of every finite step with negative controls, their recorded outputs, and records of claims, sources and checks. Internal AI-assisted checking only; not peer reviewed. Creator: Anonymous. Everything is CC0-1.0.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "1.0.0",
+ "publication_date": "2026-12-30",
+ "keywords": [
+  "replenishment",
+  "inventory routing",
+  "periodic scheduling",
+  "fixed turnover times",
+  "NP-hardness",
+  "#P-hardness",
+  "pinwheel scheduling",
+  "Rogers' theorem"
+ ],
+ "notes": "Everything in the package, programs included: CC0-1.0. Cited works keep their own rights. Not peer reviewed.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/replenishment-turnover-hardness/tree/v1.0.0",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/replenishment-turnover-hardness/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.23845965",
+   "relation": "continues",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00453-022-00974-4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/net.21908",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/978-1-4684-2001-2_9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0212053",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.22874487",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0012-365X(86)90079-8",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0220053",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:1712.05218",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2611.34869",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2604.13974",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ],
+ "doi": "10.5281/zenodo.25656532"
+}

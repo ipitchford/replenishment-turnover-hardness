@@ -1,0 +1,2 @@
+nested DP = minimum mean cycle on 40 random small lines 0.0 s
+reduction exact: 156 yes and 58 no instances 1.1 s

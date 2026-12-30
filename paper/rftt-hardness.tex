@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newcommand{\dens}{\operatorname{dens}}
+\title{Recurring deliveries with fixed turnover times are hard\\ to schedule cheaply, even on a line}
+\author{Anonymous}
+\date{30 December 2026\\[4pt]\small Version 1.0.0. DOI \href{https://doi.org/10.5281/zenodo.25656532}{10.5281/zenodo.25656532}.
+Code and checks: \url{https://github.com/ipitchford/replenishment-turnover-hardness}. CC0-1.0.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the replenishment problem with fixed turnover times, a vehicle leaves a depot each day, and every client must be
+visited at least once in every window of $\tau$ consecutive days, where $\tau$ is the client's turnover time. The
+goal is to keep the long-run average daily travel cost as low as possible. Bosman, van Ee, Jiao, Marchetti-Spaccamela,
+Ravi and Stougie (Algorithmica, 2022) gave a 2-approximation on trees and a pseudopolynomial algorithm on a line, and
+left the complexity open: they expected the line case to be NP-hard, conjectured that the tree case is hard, and
+noted that it was unclear whether the decision version lies in NP or in co-NP. We answer the hardness parts of
+these questions for lines and trees. On a line, with the depot at one end, the problem is NP-hard; with their
+pseudopolynomial algorithm this means it is weakly NP-hard, and it is not strongly NP-hard unless P${}={}$NP. On a tree of depth two, a single
+trunk edge followed by a star, computing the optimal average cost is \#P-hard even when turnover times are written in
+unary; consequently the decision version on trees is in neither NP nor co-NP unless the polynomial hierarchy
+collapses. (On general graphs this already follows from the recent PSPACE-completeness of Pinwheel Scheduling and
+their reduction; trees were beyond its reach.) The
+first reduction is from unbounded subset sum and the second from counting independent sets. Exact computer checks
+of every finite step accompany the proofs. The main limit: we do not decide whether the line problem's decision
+version lies in NP.
+\end{abstract}
+
+\section{The question}
+
+Automatic teller machines, vending machines and remote sensors need to be refilled or serviced before they run
+out. If each location empties in a known number of days, a planner chooses which locations to visit on each day so
+that no location ever goes longer than its own limit between visits, and pays for the day's route. Bosman et
+al.~\cite{bosman} named this the \emph{replenishment problem with fixed turnover times} (rftt) and studied two
+objectives; we concern ourselves with the average one, min--avg rftt. The instance is small---a weighted graph, a
+depot and one integer per client---but a solution is an infinite schedule, and it is this mismatch that makes the
+complexity of the problem hard to pin down.
+
+The authors proved hardness only for other variants: min--max rftt is NP-hard on stars, and min--avg rftt on
+series--parallel graphs is at least as hard as Pinwheel Scheduling. For the cases where they had positive results
+they left three questions open:
+\begin{itemize}
+\item On a line: ``its complexity is unclear: we do not know whether it is in NP, although we expect it to be NP-hard''
+\cite[Section~3.2]{bosman}.
+\item On a tree: ``An intriguing open problem is the complexity of rftt on a tree. Namely, for min--avg variant we
+conjecture that the problem is hard'' \cite[Section~5]{bosman}.
+\item In general: ``it is unclear if the decision version of our problem is in NP or in co-NP'' \cite[Section~1]{bosman}.
+\end{itemize}
+Since then Pinwheel Scheduling has been shown NP-hard by Kleinberg and Mishra~\cite{kleinbergmishra} and, with
+deadlines written in binary, PSPACE-complete by Fotakis et al.~\cite{pspace}. The reduction of~\cite[Theorem~3]{bosman} keeps the turnover times equal to the pinwheel
+deadlines, so on series--parallel graphs min--avg rftt is PSPACE-hard, and its decision version is in neither NP nor
+co-NP unless NP${}={}$PSPACE. That answers the third question for general graphs. These results say nothing about trees
+or lines: the gadget needs a cycle to force one visit per day, and on a tree or a line the routing is trivial and only
+the timing remains. A 2025 master's thesis~\cite{hermansen} improves the line algorithm and studies cycles, without new
+hardness results. We found no other later work on trees or lines.
+
+\paragraph{Results.} Theorem~\ref{thm:line} shows that min--avg rftt is NP-hard on a line with the depot at one end
+(a path, hence also a tree). Bosman et al.\ showed that the line case can be solved in pseudopolynomial time, so it is
+not strongly NP-hard unless P${}={}$NP; our reduction uses numbers written in binary, as it must. Theorem~\ref{thm:tree}
+shows that on a tree of depth two the optimal average cost is \#P-hard to compute, even with turnover times written
+in unary. Corollary~\ref{cor:ph} draws the consequence for the decision version on trees. The two theorems answer the
+hardness parts of the first two questions. Whether the line problem lies in NP, and whether the 2-approximation on
+trees can be improved, remain open.
+
+\paragraph{What each answer changes.} The 2-approximation for trees cannot be replaced by an exact polynomial-time
+algorithm unless P${}={}$NP, so approximation is the right aim; and on trees one should not hope even to certify the
+value of a proposed optimum efficiently.
+
+\section{The model}
+
+An instance is a tree with root $s$ (the depot), a positive cost on each edge, and a turnover time $\tau_v\in\mathbb N$
+for every other vertex $v$. On each day $t$ a closed walk from $s$ visits a set $J_t$ of vertices; it is
+\emph{feasible} if for every $t\ge0$ the window $\{t+1,\dots,t+\tau_v\}$ of $\tau_v$ consecutive days contains a day on which $v$
+is visited, that is, if consecutive visits to $v$ are at most $\tau_v$ days apart. As in~\cite{bosman} we consider
+schedules that are eventually periodic; the average daily cost is the cost of one period divided by its length.
+Bosman et al.\ also use a narrower class of \emph{periodic solutions}, in which each vertex is visited at a fixed
+interval, as a tool for their algorithms; our optima are over all eventually periodic schedules, as in their
+definition of the problem. Theorem~\ref{thm:tree} holds for both classes, since its optimal schedule visits each leaf
+at a fixed interval; the optimal schedules of Theorem~\ref{thm:line} do not, and we make no claim there about the
+narrower class. On a
+tree the cheapest walk visiting $J_t$ traverses each edge of the subtree spanned by $J_t\cup\{s\}$ twice, so a day costs
+twice the total weight of that subtree. The decision version asks, for a rational $\theta$, whether some feasible
+schedule has average cost at most $\theta$. All numbers are written in binary unless we say otherwise.
+
+\section{A line: NP-hardness}\label{sec:line}
+
+On a path with the depot at one end, call the vertices $u_0,u_1,\dots$ in order of distance and let $c_i$ be the
+cost of the edge entering $u_i$. A tour that reaches $u_i$ passes every $u_h$ with $h<i$. Let $D_i$ be the set of days
+on which the tour reaches $u_i$; then $D_0\supseteq D_1\supseteq\cdots$, a schedule is feasible exactly when
+consecutive days of each $D_i$ are at most $\tau_i$ apart, and the average cost is
+$2\sum_i c_i\,\dens(D_i)$, where $\dens$ is the long-run fraction of days. Conversely any nested family of day sets
+with these gap bounds is a schedule. We drop the factor~2 throughout this section.
+
+\paragraph{Source problem.} \textsc{Unbounded subset sum}: given integers $1\le a_1<\cdots<a_n$ and $S$, are there
+integers $x_j\ge0$ with $\sum_j x_ja_j=S$? Its NP-completeness is due to Lueker~\cite{lueker}; since that report is
+hard to obtain we include a short proof. Items larger than $S$ can be discarded and the case $S=0$ is trivial, so we assume $1\le a_1$ and $a_n\le S$.
+
+\begin{lemma}\label{lem:uss}
+\textsc{Unbounded subset sum} is NP-complete.
+\end{lemma}
+
+\begin{proof}
+It is in NP, since a solution uses each item at most $S$ times. We reduce from \textsc{Subset sum} (positive integers
+$a_1,\dots,a_n$, target $S$, each item used at most once), which is NP-complete~\cite{karp}. Let $W=n\max_ia_i+S+2$ and
+take the $2n$ distinct items $y_i=W^{n+2}+a_iW^{n+1}+W^i$ and $z_i=W^{n+2}+W^i$ with target
+$S'=nW^{n+2}+SW^{n+1}+\sum_{i=1}^nW^i$. Because $SW^{n+1}+\sum_iW^i<W^{n+2}$, a solution uses at most $n$ items; then no
+base-$W$ digit overflows, since every digit sum is at most $n\max_ia_i+n<W$. Comparing digits, the solution uses exactly
+one of $y_i,z_i$ for each $i$ and the chosen $a_i$ sum to $S$; the converse is clear.
+\end{proof}
+
+\paragraph{Construction.} Put $T=S+1$, $q=\lceil S/a_1\rceil$, $m_j=q\,2^{j-1}$ for $j=1,\dots,n$, $M=m_n+1$,
+$R=\max(2,\lfloor S/a_1\rfloor)$, $N=RM$ and $L=NT-S$. Write $e_j=a_j-a_{j-1}$ with $a_0=0$, and
+\[
+\textstyle \beta=\sum_{j=1}^n e_j\,R\,(m_n/m_j+1),\quad
+c_B=1+N\sum_j e_j,\quad c_T=1+c_BR+\beta,\quad
+\mu=c_TN+c_BR+\beta,\quad c_\top=1+L\mu .
+\]
+The path has $n+3$ client vertices, listed from the depot outwards with (turnover time, cost of entering edge):
+\begin{center}
+\begin{tabular}{lll}
+the \emph{block} vertex $u_0$ & $(T,\;c_T)$ & \\
+the \emph{level} vertices $u_j$, $j=1..n$ & $((m_j+1)T-a_j,\;e_j)$ & \\
+the \emph{region} vertex $u_{n+1}$ & $(MT,\;c_B)$ & \\
+the \emph{top} vertex $u_{n+2}$ & $(L,\;c_\top)$. &
+\end{tabular}
+\end{center}
+Turnover times increase outwards (each step is checked in \texttt{check\_line.py}). All numbers have $O(n+\log S)$ bits,
+so the construction takes polynomial time.
+
+\begin{theorem}\label{thm:line}
+Let $b$ be the largest integer $\le S$ that is a nonnegative integer combination of $a_1,\dots,a_n$. The optimal
+average cost of the instance above (without the factor 2) is $(c_\top+\mu-b)/L$. Hence the answer to the subset-sum
+question is yes if and only if the optimum is at most $(c_\top+\mu-S)/L$, and min--avg rftt is NP-hard on a line with
+the depot at one end.
+\end{theorem}
+
+\begin{proof}
+\emph{Windows.} Every day in $D_{n+2}$ is a day on which every client is visited, so the schedule splits at these
+days into independent windows. A window of length $\ell\le L$ costs $c_\top+g(\ell)$, where $g(\ell)$ is the least
+cost of the inner vertices over $\ell$ days given that all of them are visited on the last day and were visited on
+the day before the window. The average cost of a periodic schedule is a ratio of sums over its windows, so the optimum
+is $\min_{1\le\ell\le L}(c_\top+g(\ell))/\ell$, attained by repeating one window. For $\ell<L$ this ratio is at least
+$c_\top/(L-1)$, which exceeds $(c_\top+\mu)/L$ because $c_\top>(L-1)\mu$. We show below that $g(L)\le\mu$, so the
+optimum is $(c_\top+g(L))/L$ and it remains to prove $g(L)=\mu-b$.
+
+\emph{Blocks.} Number the days of the window $1,\dots,L$. The days of $D_0$ cut it into \emph{blocks} of length at
+most $T$, so there are at least $\lceil L/T\rceil=N$ blocks (as $0\le S<T$). A window with $N+1$ blocks costs at least
+$c_T(N+1)=\mu+1$; we exhibit windows of cost at most $\mu$ below, so an optimal window has exactly $N$ blocks. Write
+$\sigma_b=T-(\text{length of block }b)\ge0$ for the \emph{slack} of block $b$; the slacks sum to $NT-L=S$.
+
+\emph{Regions.} The days of $D_{n+1}$ are block ends and cut the window into \emph{regions}. A region of $k$ blocks
+has length at least $kT-S$, which exceeds $MT$ when $k\ge M+1$; so each region has at most $M$ blocks and there are at
+least $R$ regions. A region of exactly $M$ blocks always fits ($MT$ is its largest possible length). A window with $R+1$ or
+more regions costs at least $c_TN+c_B(R+1)>c_TN+c_BR+N\sum_je_j\ge\mu$, because $\beta\le N\sum_je_j$; so an optimal
+window has exactly $R$ regions of $M$ blocks each. Let $s_r$ be the total slack of region $r$; then $\sum_rs_r=S$.
+
+\emph{Levels.} For $1\le j\le n$ the days of $D_j$ are block ends and include every region end, so they cut each region
+into \emph{gaps}. A gap of $k$ blocks with total slack $\sigma$ has length $kT-\sigma$, and the bound is
+$(m_j+1)T-a_j$. Since $a_j\le S<T$, a gap of $k\le m_j$ blocks always fits; one of $m_j+1$ blocks fits exactly when
+its slack is at least $a_j$; and one of $m_j+2$ or more blocks would need slack at least $T+a_j>S$, which is
+impossible. A region has $M=q_jm_j+1$ blocks with $q_j=m_n/m_j$. If it is cut into $g$ gaps of which $x$ have
+$m_j+1$ blocks, then $q_jm_j+1\le gm_j+x$. So $g\ge q_j+1$ unless $x\ge1$, and $g\le q_j-1$ would need
+$x\ge m_j+1$ disjoint gaps each with slack at least $a_j$, total slack at least $(m_j+1)a_j>m_1a_1\ge S$, which is
+impossible. Hence level $j$ uses at least $q_j$ visits in each region, and at least $q_j+1$ unless the region's slack is at
+least $a_j$.
+
+\emph{Lower bound.} Without any saving the level cost is $\beta$ and the window costs $\mu$. Region $r$ saves $e_j$
+at level $j$ only if $a_j\le s_r$, so it saves at most $\sum_{j:\,a_j\le s_r}e_j=a_{k(r)}$, where $k(r)$ is the largest
+index with $a_{k(r)}\le s_r$ (and $a_0=0$). The total saving $\sum_ra_{k(r)}$ is a sum of at most $R$ items, at most
+$\sum_rs_r=S$, hence at most $b$. So $g(L)\ge\mu-b$.
+
+\emph{Upper bound.} If $b=0$ the schedule without savings shows $g(L)\le\mu$. Otherwise write $b$ as a sum of items $b=\alpha_1+\dots+\alpha_p$ with each $\alpha_i\in\{a_1,\dots,a_n\}$;
+since every item is at least $a_1$, $p\le\lfloor S/a_1\rfloor\le R$. Give region $i\le p$ slack $\alpha_i$, add the
+remainder $S-b$ to region 1, and give the other regions no slack; in each region put all its slack on its first block
+(at most $S=T-1$, so every block has length at least 1). In a region with slack $s$ let $k$ be largest with $a_k\le s$.
+Number its blocks $1,\dots,M$ and visit level $j$ at the ends of blocks
+\[
+\{1+i\,m_j:1\le i\le q_j\}\ \text{if } j\le k,\qquad
+\{1+i\,m_j-m_k:1\le i\le q_j\}\cup\{M\}\ \text{if } j>k\ge1,\qquad
+\{i\,m_j:1\le i\le q_j\}\cup\{M\}\ \text{if } k=0 .
+\]
+For $j\le k$ the first gap has $m_j+1$ blocks including the slack block, and the rest have $m_j$; this is $q_j$ visits.
+Otherwise every gap has at most $m_j$ blocks and there are $q_j+1$ visits. Because $m_{j+1}=2m_j$ these sets are nested:
+$1+i\,m_{j+1}=1+2i\,m_j$, $1+i\,m_{k+1}-m_k=1+(2i-1)m_k$ and $1+i\,m_{j+1}-m_k=1+2i\,m_j-m_k$. The region visits
+level $j$ in $q_j$ visits exactly for $j\le k$, saving $\sum_{j\le k}e_j=a_k$. Region 1 has slack at least
+$\alpha_1$, so its $k$ is at least the index of $\alpha_1$, and the total saving is at least $b$. So $g(L)\le\mu-b$,
+and in particular $g(L)\le\mu$.
+\end{proof}
+
+\begin{remark}
+Bosman et al.\ also reduce the line with the depot inside it to two half-lines; an instance with one side empty is
+the half-line above, so the line problem in their sense is NP-hard too. With their pseudopolynomial algorithm, the line
+problem is NP-hard but not strongly NP-hard unless P${}={}$NP.
+\end{remark}
+
+\section{A tree of depth two: \#P-hardness}\label{sec:tree}
+
+The second reduction uses a \emph{trunk star}: a root $s$, one trunk edge of cost $K$ to a hub $h$, and leaves
+$\lambda_1,\dots,\lambda_m$ attached to $h$ by edges of costs $c_1,\dots,c_m$. A day on which some leaf is visited
+costs $2(K+\sum c_i)$ over the leaves visited. Give the hub the turnover time $\max_i\tau_i$; every leaf visit passes
+the hub, so this constraint never binds (any value of at least $\min_i\tau_i$ would do).
+
+For a set of moduli $\tau_1,\dots,\tau_m$ and offsets $o_1,\dots,o_m$ let $\delta(o)$ be the density of
+$\bigcup_i(o_i+\tau_i\mathbb Z)$, and $\delta=\delta(0)$. Rogers' theorem says that $\delta(o)\ge\delta$ for all offsets:
+equal residues cover least. It was first printed in Halberstam and Roth~\cite{halberstamroth}; Simpson~\cite{simpson}
+found it independently, and Tao~\cite{tao} gives a modern account with proof.
+
+\begin{lemma}[exact periods]\label{lem:forced}
+If $c_i\ge K\,2^m\tau_i$ for every leaf, the optimal average cost of the trunk star is
+$2\bigl(\sum_ic_i/\tau_i+K\delta\bigr)$, attained by visiting leaf $i$ exactly on the multiples of $\tau_i$.
+\end{lemma}
+
+\begin{proof}
+The stated schedule is feasible and has this cost. For the lower bound take a feasible schedule with period $P$ and
+work on the cycle $\mathbb Z/P$; we drop the factor 2. Call a gap between consecutive visits to leaf $i$ \emph{short} if
+it is less than $\tau_i$, let $z_i$ be the number of short gaps of leaf $i$ in a period, and call a day a
+\emph{breakpoint} if it ends a short gap of some leaf. Leaf $i$ is visited at least $(P+z_i)/\tau_i$ times per period,
+because the $P$ days are split into gaps of at most $\tau_i$, $z_i$ of them at most $\tau_i-1$. So the leaf edges cost
+at least $\sum_ic_iP/\tau_i+K2^m\sum_iz_i$.
+
+If there is no breakpoint, each leaf is visited on exactly one residue class modulo $\tau_i$ and the trunk is used on
+$P\,\delta(o)\ge P\delta$ days. Otherwise the breakpoints cut the cycle into at most $\sum_iz_i$ segments, each running from one breakpoint up to
+the day before the next. Inside a
+segment $I$ every visit to leaf $i$ except possibly the first follows the previous one by exactly $\tau_i$, and the
+first lies fewer than $\tau_i$ days after the start of $I$ (or $I$ has no visit to $i$ and is shorter than $\tau_i$). So
+the days of $I$ on which leaf $i$ is visited contain, and in the second case trivially contain, the days of $I$ in some
+residue class $o_i$ modulo $\tau_i$. By inclusion--exclusion over the $2^m-1$ nonempty sets of leaves, each
+intersection of classes being empty or one class modulo a least common multiple, the number of days of an interval of
+length $|I|$ that lie in the union differs from $|I|\delta(o)$ by less than $2^m-1$. So the trunk is used on at least
+$|I|\delta-(2^m-1)$ days of $I$, and on at least $P\delta-(2^m-1)\sum_iz_i$ days in all. Adding the two bounds, a period
+costs at least $\sum_ic_iP/\tau_i+KP\delta+K\sum_iz_i$.
+\end{proof}
+
+We also need many primes of polynomial size in a few residue classes. The following elementary lemma is a simplified
+version of the populated-class lemma of Schroeder~\cite[Lemma~10.1]{schroeder}, whose interpolation idea we also borrow.
+
+\begin{lemma}[prime supply]\label{lem:primes}
+Let $n\ge1$, $t=n+2$, $X=2^{18}t^5$ and $Y=2^{12}t^3$. There are at least $n+1$ primes $\ell$ with $64t^2<\ell\le Y$,
+and for each such $\ell$ at least $n+1$ residue classes modulo $\ell$ each contain at least $n$ primes in $(\ell,X]$.
+Both can be found by trial division in time polynomial in $n$.
+\end{lemma}
+
+\begin{proof}
+For $z\ge2$ the largest binomial coefficient $\binom{z}{\lfloor z/2\rfloor}$ is at least $2^z/(z+1)$, and every prime
+power dividing it is at most $z$, so it is at most $z^{\pi(z)}$. Hence $\pi(z)\ln z\ge z\ln2-\ln(z+1)$, which gives
+$\pi(z)\ge z/(2\ln z)$ for $z\ge20$. Using $\ln t\le t-1$ and $t\ge3$ we have $\ln Y\le5t$ and $\ln X\le7.5t$. So
+$\pi(Y)\ge Y/(10t)>409t^2$, and at least $409t^2-64t^2>n+1$ primes lie in $(64t^2,Y]$. Fix such an $\ell$. The primes in
+$(\ell,X]$ number at least $\pi(X)-\ell$ and all lie in nonzero classes. If at most $n$ classes held $n$ or more of them,
+there would be at most $n(X/\ell+1)+(\ell-1)(n-1)<nX/\ell+(n+1)\ell$ of them. Since $\ell>64t^2>4n\ln X$, we have
+$nX/\ell<X/(4\ln X)$, and we would get $X/(4\ln X)<\pi(X)-nX/\ell<(n+2)\ell\le tY$. But $X/(4\ln X)\ge X/(30t)\ge tY$,
+because $2^{18}\ge30\cdot2^{12}$. All numbers involved are polynomial in $n$.
+\end{proof}
+
+\begin{theorem}\label{thm:tree}
+Computing the optimal average cost of min--avg rftt is \#P-hard under polynomial-time Turing reductions, even on trunk
+stars with turnover times written in unary.
+\end{theorem}
+
+\begin{proof}
+We reduce from counting the independent sets of a graph $G=(V,E)$ with $n$ vertices and $m\ge1$ edges, which is
+\#P-complete~\cite{provanball}. Let $i_k$ be the number of independent sets of size $k$.
+
+\emph{One query.} Choose distinct primes $p_v$, $v\in V$, and build the trunk star with $K=1$, one leaf for each
+edge $uv$ with $\tau_{uv}=p_up_v$ and $c_{uv}=2^m\tau_{uv}$. Let $Q=\prod_vp_v$. By Lemma~\ref{lem:forced}, the
+optimum reveals $\delta$, the density of the integers divisible by some $p_up_v$ with $uv\in E$, and hence the number
+$U=Q(1-\delta)$ of residues $x$ modulo $Q$ divisible by none of them. Such an $x$ is exactly one for which
+$\{v:p_v\mid x\}$ is an independent set, and by the Chinese remainder theorem exactly $\prod_{v\notin I}(p_v-1)$
+residues have $\{v:p_v\mid x\}=I$. So
+\[
+U=\sum_{I\text{ independent}}\ \prod_{v\notin I}(p_v-1).
+\]
+
+\emph{Recovery.} Take $n+1$ primes $\ell$ and, for each, $n+1$ residue classes $d$ from Lemma~\ref{lem:primes}. For
+each pair $(\ell,d)$ assign to the vertices $n$ distinct primes $p_v\equiv d\pmod\ell$ from $(\ell,X]$ and query.
+Then $p_v-1\equiv d-1$, so $U\equiv\sum_ki_k(d-1)^{n-k}\pmod\ell$: a polynomial of degree $n$ in $w=d-1$ with
+coefficients $i_k$ modulo $\ell$, known at $n+1$ distinct points. Solving the Vandermonde system modulo the prime $\ell$
+gives every $i_k$ modulo $\ell$, and the Chinese remainder theorem over the $n+1$ primes $\ell$, whose product exceeds
+$2^n\ge i_k$, gives every $i_k$ exactly. The number of independent sets is $\sum_ki_k$.
+
+\emph{Size.} There are $(n+1)^2$ queries. Turnover times are at most $X^2=2^{36}(n+2)^{10}$, so they can be written
+in unary; costs have $O(m+\log n)$ bits; the optimum is a rational whose denominator divides $Q$, a number of
+$O(n\log n)$ bits.
+\end{proof}
+
+\begin{corollary}\label{cor:ph}
+If the decision version of min--avg rftt on trees (even on trunk stars with unary turnover times) were in NP or in
+co-NP, the polynomial hierarchy would collapse to its second level.
+\end{corollary}
+
+\begin{proof}
+On the instances of Theorem~\ref{thm:tree}, $Q$ times the optimum (without the factor 2) is an integer below
+$Q(\sum_ic_i/\tau_i+1)$, so binary search with the decision version finds the optimum with polynomially many
+queries. If the decision version were in NP or co-NP, every \#P function would be computable in polynomial time with an
+NP oracle, and by Toda's theorem~\cite{toda} the polynomial hierarchy would be contained in
+$\mathrm{P}^{\mathrm{NP}}$.
+\end{proof}
+
+\section{Exact checks}
+
+Five scripts in the folder \texttt{code} of the accompanying package check every finite ingredient; each raises
+an error on failure, uses only the Python standard library, and runs in seconds under \texttt{python3 -I -O}. The
+command \texttt{python3 -I -O run\_all.py} runs them all together with \texttt{controls.py}, which applies the same
+tests to five deliberately wrong variants (a level bound one day too long, too small a base in Lemma~\ref{lem:uss},
+interpolation at the wrong points, Rogers' theorem reversed, and leaves that are too cheap) and requires each to be
+caught.
+\begin{itemize}
+\item \texttt{check\_subsetsum.py} confirms the reduction of Lemma~\ref{lem:uss} by brute force on 239 small
+instances (131 yes, 108 no).
+\item \texttt{check\_line.py} computes the exact optimum on a path by a dynamic program over windows, confirms it
+against a minimum mean cycle over all states of the clients' clocks on 40 random small paths, and then confirms the
+value $(c_\top+\mu-b)/L$ of Theorem~\ref{thm:line}, and hence the yes/no answer, on 214 subset-sum instances
+(156 yes, 58 no).
+\item \texttt{check\_schedule.py} builds the explicit window of the upper-bound proof for 353 random yes-instances and
+checks the gap bounds, the nesting and the exact cost.
+\item \texttt{check\_tree.py} confirms Lemma~\ref{lem:forced} exactly, by minimum mean cycle, on nine small trunk stars;
+shows on a control that cheap leaves break it; checks Rogers' theorem on five families of moduli; and checks the
+formula for $U$.
+\item \texttt{check\_primes.py} checks $\pi(z)\ge z/(2\ln z)$ for $20\le z\le2\cdot10^6$, the inequalities of
+Lemma~\ref{lem:primes} for $3\le t\le10^6$ (the proof covers all $t$), and the whole recovery step of
+Theorem~\ref{thm:tree} on 40 random graphs.
+\end{itemize}
+The checks cover small instances only; the theorems rest on the proofs.
+
+\section{Related work and limits}
+
+Bosman et al.~\cite{bosman} also show that min--max rftt is NP-hard on stars, by a reduction from 3-Partition, and
+give approximation algorithms; our results concern the average objective, for which no hardness on trees was known.
+Baller, van Ee, Hoogeboom and Stougie~\cite{baller} study related inventory-routing problems on lines, stars and trees
+with capacity limits; their hardness results come from the vehicle's limited daily work, which rftt does not have. The
+counting core of Theorem~\ref{thm:tree}---how many integers avoid a union of residue classes whose moduli are products
+of primes---is close in spirit to Schroeder's \#P-hardness of the maximum covered density for Erd\H{o}s problem
+278~\cite{schroeder}; there the residues are chosen to cover as much as possible and are supplied, while here Rogers'
+theorem fixes them at zero and the scheduling argument of Lemma~\ref{lem:forced} is what forces the cost to equal a
+covered density.
+
+The limits are these. On a line we prove NP-hardness, but we do not decide whether the decision version lies in NP;
+optimal line schedules may need exponentially long periods, so a certificate is not obvious. The tree in
+Theorem~\ref{thm:tree} has depth two and leaf costs that grow like $2^m$; we do not know whether trees with small costs
+are as hard. We say nothing new about the min--max objective or about approximation, and the 2-approximation of
+Bosman et al.\ remains the best known on trees.
+
+\begin{thebibliography}{99}
+\bibitem{baller} A.~C. Baller, M.~van~Ee, M.~Hoogeboom and L.~Stougie. Complexity of inventory routing problems when
+routing is easy. \emph{Networks} 75(2):113--123, 2020. doi:10.1002/net.21908.
+\bibitem{bosman} T.~Bosman, M.~van~Ee, Y.~Jiao, A.~Marchetti-Spaccamela, R.~Ravi and L.~Stougie. Approximation
+algorithms for replenishment problems with fixed turnover times. \emph{Algorithmica} 84(9):2597--2621, 2022.
+doi:10.1007/s00453-022-00974-4. arXiv:1712.05218.
+\bibitem{pspace} D.~Fotakis, S.~Kanellopoulos, G.~Mitropoulos, A.~Pagourtzis, C.~Papadimitriou, C.~Pergaminelis and
+T.~Tolias. Pinwheel scheduling is PSPACE-complete. arXiv:2611.34869, 2026.
+\bibitem{halberstamroth} H.~Halberstam and K.~F.~Roth. \emph{Sequences}, Vol.~I. Clarendon Press, Oxford, 1966,
+pp.~242--244.
+\bibitem{hermansen} H.~H. Hermansen. Approximation algorithms for replenishment problems with fixed turnover times.
+Master's thesis, DTU Compute, Technical University of Denmark, June 2025.
+\bibitem{karp} R.~M. Karp. Reducibility among combinatorial problems. In \emph{Complexity of Computer
+Computations}, Plenum Press, 1972, pp.~85--103. doi:10.1007/978-1-4684-2001-2\_9.
+\bibitem{kleinbergmishra} R.~Kleinberg and A.~Mishra. NP-hardness and a PTAS for the pinwheel problem.
+arXiv:2604.13974, 2026.
+\bibitem{lueker} G.~S. Lueker. Two NP-complete problems in nonnegative integer programming. Technical Report 178,
+Computer Science Laboratory, Princeton University, 1975.
+\bibitem{provanball} J.~S. Provan and M.~O. Ball. The complexity of counting cuts and of computing the probability
+that a graph is connected. \emph{SIAM J. Comput.} 12(4):777--788, 1983. doi:10.1137/0212053.
+\bibitem{schroeder} M.~Schroeder. Erd\H{o}s problem 278: formulas and complexity of maximum covered density. Zenodo,
+2026. doi:10.5281/zenodo.22874487.
+\bibitem{simpson} R.~J. Simpson. Exact coverings of the integers by arithmetic progressions. \emph{Discrete Math.}
+59:181--190, 1986. doi:10.1016/0012-365X(86)90079-8.
+\bibitem{tao} T.~Tao. Rogers' theorem on sieving. \emph{What's new} (blog), 19 January 2026.
+\url{https://terrytao.wordpress.com/2026/01/19/rogers-theorem-on-sieving/}
+\bibitem{toda} S.~Toda. PP is as hard as the polynomial-time hierarchy. \emph{SIAM J. Comput.} 20(5):865--877, 1991. doi:10.1137/0220053.
+\end{thebibliography}
+\end{document}

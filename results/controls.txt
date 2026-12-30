@@ -1,0 +1,5 @@
+control caught: line bound off by one
+control caught: subset-sum base too small
+control caught: interpolation at the wrong point
+control caught: Rogers reversed
+control caught: cheap leaves
